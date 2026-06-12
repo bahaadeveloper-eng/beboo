@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+}
+
+/* خلفية متحركة أوتوماتيكياً ناعمة ورومانسية لتناسب طابع الموقع */
+body {
+    background: linear-gradient(125deg, #2d124d, #1a052e, #4a154b, #120224);
+    background-size: 400% 400%;
+    animation: romanticBackground 15s ease infinite;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-x: hidden;
+    padding: 20px 0;
+}
+
+@keyframes romanticBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hidden { display: none !important; }
+
+/* تأثير القلوب المتساقطة في الخلفية */
+.hearts-container {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 1; overflow: hidden;
+}
+.heart {
+    position: absolute;
+    color: rgba(255, 51, 102, 0.6);
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* شاشة الدخول وكارت القفل */
+.login-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: #17042b;
+    display: flex; justify-content: center; align-items: center;
+    z-index: 9999;
+}
+.login-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px 30px; border-radius: 25px; text-align: center;
+    width: 90%; max-width: 400px; box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+.avatar-frame {
+    width: 120px; height: 120px; border-radius: 50%;
+    margin: 0 auto 20px; border: 3px solid #ff3366; overflow: hidden;
+    box-shadow: 0 0 20px #ff3366;
+}
+.avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
+.login-subtitle { font-size: 14px; color: #ccb3ff; margin-bottom: 25px; }
+.input-group input {
+    width: 100%; padding: 12px 20px; border-radius: 30px;
+    border: 2px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.08);
+    color: #fff; text-align: center; font-size: 16px; margin-bottom: 20px; outline: none;
+}
+.input-group input:focus { border-color: #ff3366; box-shadow: 0 0 10px rgba(255, 51, 102, 0.5); }
+.submit-btn {
+    background: linear-gradient(45deg, #ff3366, #ff6699);
+    color: white; border: none; padding: 12px 35px; font-size: 16px;
+    font-weight: bold; border-radius: 30px; cursor: pointer; transition: 0.3s; width: 100%;
+}
+.submit-btn:hover { transform: scale(1.03); box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4); }
+.error-msg { color: #ff3366; font-size: 14px; margin-top: 15px; display: none; }
+
+/* حاوية المحتويات الأساسية والكروت */
+.container { width: 90%; max-width: 500px; z-index: 2; position: relative; margin-bottom: 80px; }
+.card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px); padding: 25px; border-radius: 20px;
+    text-align: center; margin-bottom: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* الجزء العلوي المطور طبق الأصل من صورتك الجديدة */
+.card.main-card-hero {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://j.top4top.io/p_3815tvoo60.png');
+    background-size: cover; background-position: center;
+    min-height: 400px; border-radius: 25px; display: flex;
+    align-items: center; justify-content: center; padding: 20px;
+    border: 1px solid rgba(255, 51, 102, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    margin-bottom: 20px; text-align: center;
+}
+.hero-overlay-text {
+    display: flex; flex-direction: column; gap: 20px; width: 100%;
+}
+.gift-header-badge {
+    background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 15px; border-radius: 30px; display: inline-block;
+    font-size: 15px; font-weight: bold; width: fit-content; margin: 0 auto;
+}
+.target-name-hero {
+    font-size: 45px; font-weight: 900; color: #fff;
+    text-shadow: 3px 3px 15px rgba(0, 0, 0, 1), 0 0 20px #ff3366;
+    letter-spacing: 2px;
+}
+.love-statement-hero {
+    font-size: 18px; font-weight: bold; text-shadow: 2px 2px 8px #000;
+}
+.bottom-statement-hero {
+    font-size: 22px; font-weight: bold; text-shadow: 2px 2px 8px #000;
+    margin-top: 10px;
+}
+
+/* كارت التحميل */
+.download-card h3 { color: #ffcc00; margin-bottom: 10px; }
+.download-desc { font-size: 13px; color: #ccc; margin-bottom: 15px; }
+.download-btn {
+    display: inline-block; background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: #fff; text-decoration: none; padding: 10px 25px;
+    border-radius: 25px; font-weight: bold; font-size: 14px; transition: 0.3s;
+}
+.download-btn:hover { box-shadow: 0 0 15px #00c6ff; }
+
+/* العداد الحي */
+.date-badge {
+    background: rgba(255,255,255,0.1); padding: 5px 15px;
+    border-radius: 15px; display: inline-block; margin: 10px 0; font-weight: bold;
+}
+.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 15px; }
+.time-box { background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); }
+.time-box span { font-size: 20px; font-weight: bold; color: #ff3366; }
+.time-box p { font-size: 12px; color: #aaa; }
+
+/* قسم العبارات الثلاثية المضيئة */
+.phrases-buttons { display: flex; flex-direction: column; gap: 12px; }
+.glow-btn {
+    padding: 14px; font-size: 16px; font-weight: bold; color: white;
+    background: rgba(255, 255, 255, 0.05); border: 2px solid transparent;
+    border-radius: 40px; cursor: pointer; transition: all 0.4s ease;
+}
+.pink-glow { border-color: #ff3366; box-shadow: 0 0 10px rgba(255, 51, 102, 0.2); }
+.pink-glow:hover { background: #ff3366; box-shadow: 0 0 20px #ff3366; }
+.purple-glow { border-color: #a020f0; box-shadow: 0 0 10px rgba(160, 32, 240, 0.2); }
+.purple-glow:hover { background: #a020f0; box-shadow: 0 0 20px #a020f0; }
+.red-glow { border-color: #ff0000; box-shadow: 0 0 10px rgba(255, 0, 0, 0.2); }
+.red-glow:hover { background: #ff0000; box-shadow: 0 0 20px #ff0000; }
+
+/* شبكة الكروت الأربعة الفلير */
+.cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px; }
+.flip-card { height: 130px; perspective: 1000px; cursor: pointer; }
+.flip-card-inner {
+    position: relative; width: 100%; height: 100%;
+    text-align: center; transition: transform 0.6s; transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden; display: flex; align-items: center;
+    justify-content: center; padding: 10px; border-radius: 15px; font-weight: bold;
+}
+.flip-card-front { background: rgba(255,255,255,0.08); border: 1px dashed rgba(255,51,102,0.4); color: #ff6699; }
+.flip-card-back { background: linear-gradient(135deg, #ff3366, #ba135d); color: white; transform: rotateY(180deg); font-size: 13px; line-height: 1.5; }
+
+/* ألبوم الـ 8 صور المنساب */
+.gallery-stream { display: flex; flex-direction: column; gap: 20px; margin-top: 10px; }
+.gallery-item {
+    background: rgba(0,0,0,0.2); border-radius: 15px;
+    padding: 12px; border: 1px solid rgba(255,255,255,0.05); transition: 0.3s;
+}
+.gallery-item:hover { transform: translateY(-5px); }
+.gallery-item img { width: 100%; border-radius: 10px; display: block; height: auto; }
+.photo-caption { font-size: 14px; margin-top: 10px; color: #ffb3cc; font-weight: bold; }
+
+/* زرار المفاجأة الكبرى الأخير */
+.final-surprise-card { background: transparent; border: none; box-shadow: none; }
+.final-btn {
+    width: 100%; padding: 16px; font-size: 16px; font-weight: bold;
+    color: white; background: rgba(255,255,255,0.05);
+    border: 2px solid #ff3366; border-radius: 50px; cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,51,102,0.3); transition: all 0.3s ease;
+}
+.final-btn:hover { background: #ff3366; box-shadow: 0 0 25px #ff3366; transform: scale(1.02); }
+
+/* النافذة المنبثقة (Popup) وتأثير الآلة الكاتبة */
+.popup-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 10000; opacity: 0; pointer-events: none; transition: 0.4s ease;
+}
+.popup-overlay.active { opacity: 1; pointer-events: auto; }
+.popup-box {
+    background: #1e0b36; border: 2px solid rgba(255,51,102,0.3);
+    width: 90%; max-width: 420px; padding: 30px 25px; border-radius: 25px;
+    text-align: center; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+.close-popup {
+    position: absolute; top: 15px; right: 15px; background: transparent;
+    border: none; color: #aaa; font-size: 26px; cursor: pointer;
+}
+.close-popup:hover { color: #ff3366; }
+.popup-icon { font-size: 40px; margin-bottom: 10px; color: #ff3366; }
+.typewriter-container {
+    background: rgba(0,0,0,0.3); padding: 15px; border-radius: 15px;
+    min-height: 120px; text-align: right; margin-bottom: 20px;
+}
+.typewriter-container p { font-size: 15px; color: #ffccd9; line-height: 1.7; white-space: pre-wrap; }
+.popup-btn {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; padding: 8px 30px; border-radius: 20px; cursor: pointer;
+}
+.popup-btn:hover { background: #ff3366; border-color: #ff3366; }
+
+/* مشغل الموسيقى الأسفل الثابت */
+.audio-player {
+    position: fixed; bottom: 0; left: 0; width: 100%;
+    background: rgba(23, 4, 43, 0.95); backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px 25px; display: flex; justify-content: space-between;
+    align-items: center; z-index: 999;
+}
+.track-name { font-size: 13px; font-weight: bold; color: #ff3366; }
+.track-status { font-size: 11px; color: #aaa; }
+.play-btn {
+    background: linear-gradient(45deg, #ff3366, #ff6699); color: white;
+    border: none; padding: 6px 18px; font-size: 13px; font-weight: bold;
+    border-radius: 20px; cursor: pointer;
+}
