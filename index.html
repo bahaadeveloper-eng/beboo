@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة إهداء الذكريات 💖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- تأثير القلوب المتساقطة في الخلفية -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- 1️⃣ شاشة الدخول والخصوصية بكلمة المرور -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="avatar-frame">
+                <img src="https://j.top4top.io/p_3815tvoo60.png" alt="My love❤">
+            </div>
+            <h2>جاهزة؟ 🤔</h2>
+            <p class="login-subtitle">كل اللي هنا هيفضل بيني وبينك طول العمر ❤️</p>
+            
+            <div class="input-group">
+                <input type="password" id="passwordInput" placeholder="🔐 ادخلي كلمة المرور السحرية">
+            </div>
+            
+            <button class="submit-btn" onclick="checkCredentials()">دخول المفاجأة ✨</button>
+            <p class="error-msg" id="errorMsg">كلمة المرور مش مظبوطة، ركزي وافتكري كويس! 😉</p>
+        </div>
+    </div>
+
+    <!-- 2️⃣ محتوى المفاجأة الأساسي -->
+    <div class="container main-content hidden" id="mainContent">
+        
+        <!-- كارت الترحيب الأساسي المطور المماثل للصورة تماماً -->
+        <div class="card main-card-hero">
+            <div class="hero-overlay-text">
+                <div class="gift-header-badge">❤️✨ قررت افرحك العيد دا بطريقتي ✨❤️</div>
+                <h1 class="target-name-hero">❤️ Bebo ❤️</h1>
+                <p class="love-statement-hero">❤️ كل سنة وانتي منورة حياتي ❤️</p>
+                <div class="bottom-statement-hero">❤️ حياتي ابتدت بيكي ❤️</div>
+            </div>
+        </div>
+
+        <!-- 🎁 خانة تحميل الملف المخصص (ثابت كما هو) 🎁 -->
+        <div class="card download-card">
+            <h3>🎁 ليكي هدية خاصة هنا جاهزة للتحميل</h3>
+            <p class="download-desc">اضغطي على الزرار اللي تحت عشان تنزلي الملف اللي جهزتهولك مخصوص 👇</p>
+            <a href="my-gift.pdf" download="هدية_خاصة.pdf" class="download-btn">
+                📥 تحميل الهدية الخاصة بكِ
+            </a>
+        </div>
+
+        <!-- القسم الأول: العداد الرقمي للذكريات -->
+        <div class="card counter-card">
+            <h3>❤️ اول مرة اتقابلنا فيه ❤️</h3>
+            <div class="date-badge">2021-04-04</div>
+            <p class="counter-title">🕒 هيفضل شغال طول ما احنا مع بعض</p>
+            <div class="countdown-grid">
+                <div class="time-box"><span id="years">0</span><p>سنة</p></div>
+                <div class="time-box"><span id="months">0</span><p>شهر</p></div>
+                <div class="time-box"><span id="days">0</span><p>يوم</p></div>
+                <div class="time-box"><span id="hours">0</span><p>ساعة</p></div>
+            </div>
+        </div>
+
+        <!-- القسم الثاني: العبارات الثلاثية المضيئة المتوهجة -->
+        <div class="card phrases-card">
+            <h3 class="section-title">اقفي هنا شوية متجريش 😂</h3>
+            <div class="phrases-buttons">
+                <button class="glow-btn pink-glow">❤️ بحبك ❤️</button>
+                <button class="glow-btn purple-glow">✨ بموت فيكي ✨</button>
+                <button class="glow-btn red-glow">🔒 بعشقك 🔒</button>
+            </div>
+        </div>
+
+        <!-- القسم الثالث: كروت المفاجآت الأربعة التفاعلية -->
+        <div class="card interactive-card">
+            <h3>😉 دوسي على الكروت وشوفي مستخبي إيه</h3>
+            <div class="cards-grid">
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">❤️ الكارت الأول</div>
+                        <div class="flip-card-back">بحبك أوي يا روح قلبي ونفضل مع بعض العمر كله! 🥰</div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">❤️ الكارت الثاني</div>
+                        <div class="flip-card-back">انتي أجمل حاجة حصلت في دنيتي كلها 🌸</div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">❤️ الكارت الثالث</div>
+                        <div class="flip-card-back">ربنا يخليكي ليا وميحرمنيش منك ابدا يا احلي بيبو في الدنيا ❤️</div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">❤️ الكارت الرابع</div>
+                        <div class="flip-card-back">يا عسل انت يا احلي بنت في الكون بحبك اووووي 🥰</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم الرابع: ألبوم الصور المتتالي المطور (8 صور) -->
+        <div class="card gallery-card">
+            <div class="gallery-stream">
+                <div class="gallery-item">
+                    <img src="https://j.top4top.io/p_3815qaod50.png" alt="Memory 1">
+                    <p class="photo-caption">بحبك يا نورعيني ❤️</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://k.top4top.io/p_3815hqcnk1.jpg" alt="Memory 2">
+                    <p class="photo-caption">انتي قبل ماتكوني حبيبتي ❤️</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://a.top4top.io/p_3815elb8i3.jpg" alt="Memory 3">
+                    <p class="photo-caption">انتي العيد وانتي فرحتي ❤️</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://b.top4top.io/p_3815i4jw64.png" alt="Memory 4">
+                    <p class="photo-caption">بص في عينيك بنسى الدنيا 🥰🙈</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://k.top4top.io/p_3815kpjee0.jpg" alt="Memory 5">
+                    <p class="photo-caption">ماهو مفيش جمال كدا بيبو 🥰🎁</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.top4top.io/p_38151b14m0.jpg" alt="Memory 6">
+                    <p class="photo-caption">العيد بيبقى بيكِ حلو أوي مباركي يا حبيتبي ❤️</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://j.top4top.io/p_3815x3vj01.jpg" alt="Memory 7">
+                    <p class="photo-caption">جوايا حب ليكي كل يوم بيكبر اكتر واكتر 🥰🔥</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://a.top4top.io/p_3815kd7xs0.jpg" alt="Memory 8">
+                    <p class="photo-caption">احط صورة ليا من نفسي 🙃</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم الخامس: زرار المفاجأة الأخيرة المنبثق -->
+        <div class="card final-surprise-card">
+            <button class="final-btn" onclick="openPopup()">
+                <span>🔒 لسه مخلصتش دوسي هنا</span> ❤️😂👋
+            </button>
+        </div>
+
+        <!-- النافذة المنبثقة (Popup) الخاصة بالآلة الكاتبة -->
+        <div class="popup-overlay" id="popupOverlay">
+            <div class="popup-box">
+                <button class="close-popup" onclick="closePopup()">×</button>
+                <div class="popup-icon">✉️</div>
+                <h3 class="popup-title">من الاخر بقى ❤️😂</h3>
+                <div class="typewriter-container">
+                    <p id="typewriterText"></p>
+                </div>
+                <button class="popup-btn" onclick="closePopup()">إغلاق</button>
+            </div>
+        </div>
+
+        <!-- مشغل الموسيقى السفلي المتتالي المتطور -->
+        <div class="audio-player">
+            <div class="track-info">
+                <p class="track-name">🎵 ألبوم أغانينا الخاصة</p>
+                <p class="track-status" id="trackStatus">متوقف الآن</p>
+            </div>
+            <div class="player-controls">
+                <audio id="myAudio"></audio>
+                <button class="play-btn" onclick="togglePlay()" id="playBtn">▶️ تشغيل</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
